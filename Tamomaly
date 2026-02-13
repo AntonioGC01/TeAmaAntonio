@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz San Valentín</title>
+  <style>
+    /* Fondo pastel con patrón */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, #ffd6e7 0%, transparent 40%),
+        radial-gradient(circle at 80% 30%, #ffe6f0 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, #e6f7ff 0%, transparent 40%),
+        #fff0f6;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Título con degradado 3D */
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, #ff7eb3, #ff758c, #ffb199);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 3px 3px 10px rgba(255,120,150,0.3);
+    }
+
+    .intro {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      max-width: 600px;
+      background: rgba(255,255,255,0.6);
+      padding: 10px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Carta tipo sobre */
+    .envelope {
+      position: relative;
+      width: 90%;
+      max-width: 750px;
+      margin: 0 auto 30px auto;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .flap {
+      background: linear-gradient(135deg,#ff8fb1,#ffc2d1);
+      height: 120px;
+      border-radius: 16px 16px 0 0;
+      transform-origin: top;
+      transition: transform 0.8s;
+      position: absolute;
+      width: 100%;
+      z-index: 3;
+    }
+
+    .card {
+      position: relative;
+      background: #ffffffcc;
+      padding: 60px 40px 40px 40px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      transform: translateY(0);
+      transition: 0.8s;
+      backdrop-filter: blur(10px);
+      z-index: 2;
+      transform-style: preserve-3d;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(-180deg);
+    }
+
+    .envelope.open .card {
+      transform: translateY(-20px);
+    }
+
+    .heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18rem;
+      color: rgba(255,105,135,0.07);
+      z-index: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .letter {
+      position: relative;
+      z-index: 1;
+      line-height: 1.8;
+      font-size: 1.15rem;
+    }
+
+    .love {
+      margin-top: 20px;
+      font-size: 2.4rem;
+      font-weight: bold;
+      background: linear-gradient(45deg,#ff5c8a,#ffb199);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      background: linear-gradient(45deg,#ff7eb3,#ff758c);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255,120,150,0.4);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .section {
+      margin-top: 100px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .section h2 {
+      font-size: 3.2rem;
+      background: linear-gradient(45deg,#ff7eb3,#ffb199);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 40px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Corazones flotando */
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0.7; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio autoplay loop controls>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Feliz San Valentín</h1>
+  <div class="intro">Está página es el reflejo de todo el amor que te tengo</div>
+
+  <!-- Sobre con carta -->
+  <div class="envelope" onclick="this.classList.toggle('open')">
+    <div class="flap"></div>
+    <div class="card">
+      <div class="heart">❤</div>
+      <div class="letter">
+        Nuestro primer 14 de febrero juntos y aunque no podamos estar juntos creeme que te tengo presente siempre, cada minuto, casa segundo, imaginando como sería tenerte aquí conmigo, porque mi mente no hace más que pensar en ti, en buscarte en casa detalle de este mundo tan bello, porque todo me recuerda a ti, desde los ratos de sol que se filtran por mi ventana, radiantes como tus ojos, los inmensos bosques donde hallo el color de tu mirada, hasta los paisajes hermosos que tratan de imitar tu inmensa belleza, gracias por permitir ser yo a quien ames y amarme como me amas
+        <div class="love">TE AMO MIAMOR</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="document.getElementById('nosotros').scrollIntoView();">Continuar</button>
+
+  <div id="nosotros" class="section">
+    <h2>Nosotros</h2>
+    <div class="gallery">
+      <img src="imagenes/imagen1.jpg">
+      <img src="imagenes/imagen2.jpg">
+      <img src="imagenes/imagen3.jpg">
+      <img src="imagenes/imagen4.jpg">
+      <img src="imagenes/imagen5.jpg">
+      <img src="imagenes/imagen6.jpg">
+    </div>
+  </div>
+
+  <!-- Script corazones flotando -->
+  <script>
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
